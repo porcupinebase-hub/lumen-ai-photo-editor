@@ -26,7 +26,7 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <nav><a href="./">Lumen</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-data.html">Delete your data</a><a href="delete-account.html">Delete your account</a></nav>
 
 <h1>Privacy Policy</h1>
-<p class="meta">Lumen – AI Photo Editor · Last updated: November 20, 2026</p>
+<p class="meta">Lumen – AI Photo Editor · Last updated: November 30, 2026</p>
 
 <p>This policy explains what information Lumen – AI Photo Editor ("Lumen", "we", "us") handles when you use the app, why, who helps us process it, and the choices you have. Lumen is published by Porcupine. Questions: <a href="mailto:porcupinebase@gmail.com">porcupinebase@gmail.com</a>.</p>
 
@@ -44,8 +44,17 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <li>It is processed by our AI service provider <strong>fal.ai</strong>, which runs the AI models on our behalf. For Enhance in Portrait mode, <strong>Google Cloud Vision</strong> also detects faces in the photo so we can check that the result keeps them faithful.</li>
 <li>The finished result is stored in our cloud storage only so your phone can download it.</li>
 </ul>
-<p><strong>Deletion:</strong> uploaded photos and results are deleted automatically, normally within 24 hours and in any case within 48 hours. fal.ai keeps generated results for at most 1 hour and does not keep the request data. You can delete them sooner at any time with Settings → Privacy → <strong>Delete my cloud data</strong>.</p>
-<p>We do not look at your photos, we do not use them to train AI models, and we do not sell or share them for advertising.</p>
+<p><strong>Deletion:</strong> uploaded photos and results are deleted automatically within 24 hours. fal.ai keeps generated results for at most 1 hour and does not keep the request data. You can delete them sooner at any time with Settings → Privacy → <strong>Delete my cloud data</strong>.</p>
+<p>We do not look at your photos (except a result image you choose to include in a report, see below), we do not use them to train AI models, and we do not sell or share them for advertising.</p>
+
+<h3>Reporting an AI result</h3>
+<p>While a Magic Erase or Enhance result is on screen, you can tap the flag button at the top of the tool panel to report it (for example, if it is offensive or harmful). A report contains:</p>
+<ul>
+<li>the reason you choose (sexual or nude content, violent or harmful, hateful or offensive, something else) and an optional note you write;</li>
+<li>which tool and which cloud job it was, the time, and your account ID;</li>
+<li>the result image, <strong>only if you tick</strong> "Include the result image so we can review it". This box is off by default. An included image is kept for <strong>30 days</strong> and then deleted automatically.</li>
+</ul>
+<p>Reports are stored in our cloud database (Google Firebase). Only we can read them, and we use them only to review the result and make the AI tools safer. You can send up to 20 reports a day.</p>
 
 <h2>2. Your account</h2>
 <ul>
@@ -57,7 +66,7 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <p>Payments are handled entirely by Google Play; we never see your card or payment details. When you buy credits we receive the purchase details from Google Play (product, purchase token, order status) to verify the purchase and add credits. We keep your credit balance and a history of credits added and used (purchases, starter credits, AI jobs, refunds of failed jobs) to run the service and prevent fraud.</p>
 
 <h2>4. Advertising</h2>
-<p>Lumen is free and shows ads through <strong>Google AdMob</strong> (only while your credit balance is below 10). To serve and measure ads, Google's ads SDK collects your device's advertising ID, IP address, device and app information and how you interact with ads. See <a href="https://policies.google.com/technologies/ads">how Google uses information from apps that use its services</a>.</p>
+<p>Lumen is free and shows ads through <strong>Google AdMob</strong> (only while your credit balance is below 10). To serve and measure ads, Google's ads SDK collects your device's advertising ID, IP address (from which an approximate location can be inferred), device and app information, diagnostics about ad performance and how you interact with ads. See <a href="https://policies.google.com/technologies/ads">how Google uses information from apps that use its services</a>.</p>
 <ul>
 <li>In the European Economic Area, the UK and Switzerland, Lumen asks for your consent (Google User Messaging Platform) before any ad is requested, and you can change your choice any time in Settings → Privacy → <strong>Ad privacy options</strong>.</li>
 <li>Anywhere, you can reset or delete your advertising ID, or opt out of personalized ads, in your phone's Settings → Privacy → Ads.</li>
@@ -67,13 +76,13 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <p>To protect our servers from abuse, Lumen uses Firebase App Check with Google Play Integrity, which checks that requests come from a genuine copy of the app on a genuine device. This sends technical information about the app and device to Google.</p>
 
 <h2>6. What we do not collect</h2>
-<p>Lumen does not collect your location, contacts, messages, files other than the photos you choose to process in the cloud, or health data. The app does not include analytics or crash-reporting tools. Notifications ("Your photo is ready") are created on your phone.</p>
+<p>Lumen does not collect your precise location, contacts, messages, files other than the photos you choose to process in the cloud (and a result image you choose to include in a report), or health data. Lumen itself does not include analytics or crash-reporting tools; the only exception is the ad diagnostics collected by Google's ads SDK (section 4). Notifications ("Your photo is ready") are created on your phone.</p>
 
 <h2>7. Who processes your data</h2>
 <div class="table-wrap">
 <table>
 <tr><th>Provider</th><th>What for</th><th>Data</th></tr>
-<tr><td>Google (Firebase: Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, App Check)</td><td>Accounts, credits, storing photos during cloud processing, running our server code</td><td>Account ID, email and name if you sign in, credit history, uploaded photos and results</td></tr>
+<tr><td>Google (Firebase and Google Cloud: Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, App Check)</td><td>Accounts, credits, storing photos during cloud processing, storing reports of AI results, running our server code</td><td>Account ID, email and name if you sign in, credit history, uploaded photos and results, reports (reason, note, and the result image if you chose to include it)</td></tr>
 <tr><td>fal.ai</td><td>Running the AI models for Magic Erase and Enhance</td><td>The photo (and mask) of each cloud job</td></tr>
 <tr><td>Google Cloud Vision</td><td>Face detection for Enhance Portrait</td><td>The photo of that job</td></tr>
 <tr><td>Google Play</td><td>Payments, purchase verification, app integrity</td><td>Purchase details, device integrity signals</td></tr>
@@ -84,10 +93,12 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 
 <h2>8. How long we keep data</h2>
 <ul>
-<li>Uploaded photos and results: deleted automatically within 48 hours (usually 24), or when you tap Delete my cloud data.</li>
+<li>Uploaded photos and results: deleted automatically within 24 hours, or right away when you tap Delete my cloud data.</li>
 <li>Cloud job records (tool used, status, cost): until you delete your cloud data or your account.</li>
-<li>Account, credit balance and credit history: until you delete your account.</li>
-<li>Records of completed purchases: kept after account deletion, without your account link, as long as needed for fraud prevention, refunds and tax law.</li>
+<li>Account, credit balance and credit history: until you delete your account (Settings → Account → Delete account).</li>
+<li>Reports of AI results: until you delete your account. A result image included in a report is deleted automatically after 30 days. When you delete your account, the image is deleted and the report keeps only the tool, the reason and the date, with no link to you (no account ID, job or note).</li>
+<li>When you delete your account, a record of the account ID and the time of deletion is kept for 2 days, to stop requests that were still in progress, and then deleted.</li>
+<li>Purchase records: kept after account deletion, without your account link, as long as needed for fraud prevention, refunds and tax law.</li>
 </ul>
 
 <h2>9. Your choices and rights</h2>
