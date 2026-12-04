@@ -26,7 +26,7 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <nav><a href="./">Lumen</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-data.html">Delete your data</a><a href="delete-account.html">Delete your account</a></nav>
 
 <h1>Privacy Policy</h1>
-<p class="meta">Lumen – AI Photo Editor · Last updated: November 30, 2026</p>
+<p class="meta">Lumen – AI Photo Editor · Last updated: December 3, 2026</p>
 
 <p>This policy explains what information Lumen – AI Photo Editor ("Lumen", "we", "us") handles when you use the app, why, who helps us process it, and the choices you have. Lumen is published by Porcupine. Questions: <a href="mailto:porcupinebase@gmail.com">porcupinebase@gmail.com</a>.</p>
 
@@ -41,7 +41,8 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <ul>
 <li>Lumen tells you the photo will be uploaded before the first upload, and you can ask it to check with you before every cloud job (Settings → Privacy → Ask before uploading).</li>
 <li>Your photo (and, for Magic Erase, the area you painted) is uploaded over an encrypted connection to our cloud storage (Google Firebase, servers in the United States).</li>
-<li>It is processed by our AI service provider <strong>fal.ai</strong>, which runs the AI models on our behalf. For Enhance in Portrait mode, <strong>Google Cloud Vision</strong> also detects faces in the photo so we can check that the result keeps them faithful.</li>
+<li>It is processed by our AI service provider <strong>fal.ai</strong>, which runs the AI models on our behalf.</li>
+<li><strong>Google Cloud Vision</strong> automatically checks your photo and each result of every cloud job for unsafe content (SafeSearch), before the AI models run and before a result is returned. If a photo or result is flagged, the job stops, no result is returned and your credits are refunded. For Enhance in Portrait mode, Google Cloud Vision also detects faces in the photo and the result so we can check that the result keeps them faithful.</li>
 <li>The finished result is stored in our cloud storage only so your phone can download it.</li>
 </ul>
 <p><strong>Deletion:</strong> uploaded photos and results are deleted automatically within 24 hours. fal.ai keeps generated results for at most 1 hour and does not keep the request data. You can delete them sooner at any time with Settings → Privacy → <strong>Delete my cloud data</strong>.</p>
@@ -59,11 +60,12 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <h2>2. Your account</h2>
 <ul>
 <li><strong>Anonymous account.</strong> When you first open Lumen, the app creates an anonymous account with a random ID (Firebase Authentication). It holds your credit balance and lets the server check that requests come from your app. No name or email is involved.</li>
-<li><strong>Google sign-in (optional, required to buy credits).</strong> If you sign in with Google, we receive your Google account ID, email address and name from Google so your credits stay with you on every phone. Your balance moves from the anonymous account to your Google account.</li>
+<li><strong>Google sign-in (optional, required to buy credits).</strong> If you sign in with Google, we receive your Google account ID, email address and name from Google so your credits stay with you on every phone. Your balance moves from the anonymous account to your Google account. Signing in for the first time also gives that Google account its free starter credits, once; to make sure they are not given again, our server keeps a one-way keyed hash of your Google account ID (see section 3).</li>
 </ul>
 
 <h2>3. Credits and purchases</h2>
 <p>Payments are handled entirely by Google Play; we never see your card or payment details. When you buy credits we receive the purchase details from Google Play (product, purchase token, order status) to verify the purchase and add credits. We keep your credit balance and a history of credits added and used (purchases, starter credits, AI jobs, refunds of failed jobs) to run the service and prevent fraud.</p>
+<p><strong>Starter credits.</strong> Each Google account can receive the free starter credits only once. To enforce this, our server stores a record made of a one-way hash of your Google account ID, calculated with a secret key that only our server has, together with the date the record was made. The record contains no Lumen account ID, email address or name, and the hash cannot be turned back into your Google account ID. We keep this record for as long as the app operates, <strong>even after you delete your account</strong>, and use it only to avoid giving the starter credits again.</p>
 
 <h2>4. Advertising</h2>
 <p>Lumen is free and shows ads through <strong>Google AdMob</strong> (only while your credit balance is below 10). To serve and measure ads, Google's ads SDK collects your device's advertising ID, IP address (from which an approximate location can be inferred), device and app information, diagnostics about ad performance and how you interact with ads. See <a href="https://policies.google.com/technologies/ads">how Google uses information from apps that use its services</a>.</p>
@@ -82,9 +84,9 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <div class="table-wrap">
 <table>
 <tr><th>Provider</th><th>What for</th><th>Data</th></tr>
-<tr><td>Google (Firebase and Google Cloud: Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, App Check)</td><td>Accounts, credits, storing photos during cloud processing, storing reports of AI results, running our server code</td><td>Account ID, email and name if you sign in, credit history, uploaded photos and results, reports (reason, note, and the result image if you chose to include it)</td></tr>
+<tr><td>Google (Firebase and Google Cloud: Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, App Check)</td><td>Accounts, credits, storing photos during cloud processing, storing reports of AI results, running our server code</td><td>Account ID, email and name if you sign in, credit history, uploaded photos and results, reports (reason, note, and the result image if you chose to include it), and the starter credits record (a one-way keyed hash of your Google account ID and a date)</td></tr>
 <tr><td>fal.ai</td><td>Running the AI models for Magic Erase and Enhance</td><td>The photo (and mask) of each cloud job</td></tr>
-<tr><td>Google Cloud Vision</td><td>Face detection for Enhance Portrait</td><td>The photo of that job</td></tr>
+<tr><td>Google Cloud Vision</td><td>Automatic check for unsafe content (SafeSearch) on every cloud job; face detection for Enhance Portrait</td><td>The photo and the results of each cloud job</td></tr>
 <tr><td>Google Play</td><td>Payments, purchase verification, app integrity</td><td>Purchase details, device integrity signals</td></tr>
 <tr><td>Google AdMob and User Messaging Platform</td><td>Ads and ad consent</td><td>Advertising ID, IP address, device and ad-interaction data</td></tr>
 </table>
@@ -97,6 +99,7 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <li>Cloud job records (tool used, status, cost): until you delete your cloud data or your account.</li>
 <li>Account, credit balance and credit history: until you delete your account (Settings → Account → Delete account).</li>
 <li>Reports of AI results: until you delete your account. A result image included in a report is deleted automatically after 30 days. When you delete your account, the image is deleted and the report keeps only the tool, the reason and the date, with no link to you (no account ID, job or note).</li>
+<li>Starter credits record (a one-way keyed hash of your Google account ID and the date the record was made, with no Lumen account ID or email): kept long-term, including after you delete your account, only to avoid giving the starter credits again.</li>
 <li>When you delete your account, a record of the account ID and the time of deletion is kept for 2 days, to stop requests that were still in progress, and then deleted.</li>
 <li>Purchase records: kept after account deletion, without your account link, as long as needed for fraud prevention, refunds and tax law.</li>
 </ul>
