@@ -26,15 +26,18 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <nav><a href="./">Lumen</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-data.html">Delete your data</a><a href="delete-account.html">Delete your account</a></nav>
 
 <h1>Privacy Policy</h1>
-<p class="meta">Lumen – AI Photo Editor · Last updated: December 3, 2026</p>
+<p class="meta">Lumen – AI Photo Editor · Last updated: December 13, 2026</p>
 
 <p>This policy explains what information Lumen – AI Photo Editor ("Lumen", "we", "us") handles when you use the app, why, who helps us process it, and the choices you have. Lumen is published by Porcupine. Questions: <a href="mailto:porcupinebase@gmail.com">porcupinebase@gmail.com</a>.</p>
 
-<p><strong>In short:</strong> most editing happens on your phone. Your photo leaves your phone only when you use a cloud AI tool (Magic Erase or Enhance); it is then processed to give you the result and deleted automatically. We never sell your photos or use them to train AI models. The app shows ads, which use your device's advertising ID.</p>
+<p><strong>In short:</strong> most editing happens on your phone. Your photo leaves your phone only when you use a cloud AI tool (Magic Erase or Enhance); it is then processed to give you the result and deleted automatically. The Beauty tool finds faces on your phone and sends nothing about them. We never sell your photos or use them to train AI models. The app shows ads, which use your device's advertising ID.</p>
 
 <h2>1. Photos you edit</h2>
 <h3>On-device tools</h3>
-<p>Adjust, Filters, Crop, Text, Background (remove, color, blur) and Frame run entirely on your device. The Background tool uses Google's on-device ML Kit model, which Google Play services downloads to your phone; your photo is not sent to us for these tools. Frames you add stay on your device: they are not sent to us and are not included in cloud backup. Photos you save are written to your phone's gallery (Pictures/Lumen).</p>
+<p>Adjust, Filters, Crop, Text, Background (remove, color, blur), Frame and Beauty run entirely on your device. The Background tool uses Google's on-device ML Kit model, which Google Play services downloads to your phone; your photo is not sent to us for these tools. Frames you add stay on your device: they are not sent to us and are not included in cloud backup. Photos you save are written to your phone's gallery (Pictures/Lumen).</p>
+
+<h3>Beauty tool (face detection)</h3>
+<p>The Beauty tool finds the faces in your photo on your phone, using Google's MediaPipe library, so it can smooth skin, soften wrinkles and dark circles, and remove blemishes. The face points it finds are used only to edit the photo you are working on. They are not sent anywhere, not stored, and not used to recognize or identify anyone. Separately, the MediaPipe library sends Google metrics about its performance and how its APIs are used (never your photos or the face points); see section 6.</p>
 
 <h3>Cloud AI tools (Magic Erase, Enhance)</h3>
 <p>These tools need powerful servers. When you start one:</p>
@@ -77,8 +80,11 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <h2>5. App security</h2>
 <p>To protect our servers from abuse, Lumen uses Firebase App Check with Google Play Integrity, which checks that requests come from a genuine copy of the app on a genuine device. This sends technical information about the app and device to Google.</p>
 
-<h2>6. What we do not collect</h2>
-<p>Lumen does not collect your precise location, contacts, messages, files other than the photos you choose to process in the cloud (and a result image you choose to include in a report), or health data. Lumen itself does not include analytics or crash-reporting tools; the only exception is the ad diagnostics collected by Google's ads SDK (section 4). Notifications ("Your photo is ready") are created on your phone.</p>
+<h2>6. Crash reports, and what we do not collect</h2>
+<p><strong>Crash reports.</strong> Lumen uses <strong>Firebase Crashlytics</strong> (Google) to receive a report when the app crashes, when the background-removal model cannot be loaded or fails, and when face detection for the Beauty tool fails. A report contains technical information only: your device model and Android version, device state at that moment (such as free memory, storage and battery level), the time, the app version, the error and the code path where it happened (stack trace), a random install ID that Firebase generates for this copy of the app, and, for a background-removal or face-detection problem, just an error code (for example "offline" or "download stuck"), with no images and no face data. A report never contains your photos, your account ID, your email or your name; Lumen does not tie it to your account.</p>
+<p>Firebase Sessions, which comes with Crashlytics, also records when the app is used (anonymous app-session data with the same install ID and device information) so crashes can be counted against usage. Both are sent only while <strong>Send crash reports</strong> is on. It is on by default, and you can turn it off at any time in Settings → Privacy → Send crash reports: collection then stops and reports not yet sent are deleted. We use this data only to find and fix bugs, and we do not use it for advertising. See <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>.</p>
+<p><strong>MediaPipe usage metrics.</strong> The Beauty tool uses Google's <strong>MediaPipe Tasks</strong> library to find faces on your device. When it runs, the library sends Google metrics about the performance and utilization of its APIs in the app. These metrics do not include your photos or the face points, and Google uses them to measure performance and usage and to debug, maintain and improve MediaPipe, as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. The library offers no setting to turn this off.</p>
+<p><strong>What we do not collect.</strong> Lumen does not collect your precise location, contacts, messages, files other than the photos you choose to process in the cloud (and a result image you choose to include in a report), or health data. Apart from the crash reports above, the MediaPipe usage metrics above and the ad diagnostics collected by Google's ads SDK (section 4), Lumen does not include analytics or tracking tools. Notifications ("Your photo is ready") are created on your phone.</p>
 
 <h2>7. Who processes your data</h2>
 <div class="table-wrap">
@@ -87,6 +93,8 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <tr><td>Google (Firebase and Google Cloud: Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, App Check)</td><td>Accounts, credits, storing photos during cloud processing, storing reports of AI results, running our server code</td><td>Account ID, email and name if you sign in, credit history, uploaded photos and results, reports (reason, note, and the result image if you chose to include it), and the starter credits record (a one-way keyed hash of your Google account ID and a date)</td></tr>
 <tr><td>fal.ai</td><td>Running the AI models for Magic Erase and Enhance</td><td>The photo (and mask) of each cloud job</td></tr>
 <tr><td>Google Cloud Vision</td><td>Automatic check for unsafe content (SafeSearch) on every cloud job; face detection for Enhance Portrait</td><td>The photo and the results of each cloud job</td></tr>
+<tr><td>Google (Firebase Crashlytics and Firebase Sessions)</td><td>Crash reports, background-removal and face-detection error codes and app-session data, to find and fix bugs (only while Send crash reports is on)</td><td>Device model, Android version and device state, app version, stack trace, a random install ID, and an error code for background-removal or face-detection problems (code only, no images or face data); never photos, account ID or email</td></tr>
+<tr><td>Google (MediaPipe Tasks)</td><td>Finding faces on your device for the Beauty tool; the library reports its performance and API usage to Google</td><td>Performance and usage metrics of the library; never photos or face points</td></tr>
 <tr><td>Google Play</td><td>Payments, purchase verification, app integrity</td><td>Purchase details, device integrity signals</td></tr>
 <tr><td>Google AdMob and User Messaging Platform</td><td>Ads and ad consent</td><td>Advertising ID, IP address, device and ad-interaction data</td></tr>
 </table>
@@ -96,11 +104,14 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <h2>8. How long we keep data</h2>
 <ul>
 <li>Uploaded photos and results: deleted automatically within 24 hours, or right away when you tap Delete my cloud data.</li>
-<li>Cloud job records (tool used, status, cost): until you delete your cloud data or your account.</li>
+<li>If the app cannot get an answer from our server about a cloud job (for example because your phone is offline), it keeps its working copy of the photo in the app's private storage on your phone until it gets an answer, for 7 days at most, and deletes it the next time the app runs after that.</li>
+<li>Cloud job records (tool used, status, cost; no photos): deleted automatically 62 days after the job, or right away when you delete your cloud data or your account.</li>
 <li>Account, credit balance and credit history: until you delete your account (Settings → Account → Delete account).</li>
 <li>Reports of AI results: until you delete your account. A result image included in a report is deleted automatically after 30 days. When you delete your account, the image is deleted and the report keeps only the tool, the reason and the date, with no link to you (no account ID, job or note).</li>
 <li>Starter credits record (a one-way keyed hash of your Google account ID and the date the record was made, with no Lumen account ID or email): kept long-term, including after you delete your account, only to avoid giving the starter credits again.</li>
 <li>When you delete your account, a record of the account ID and the time of deletion is kept for 2 days, to stop requests that were still in progress, and then deleted.</li>
+<li>Crash reports and app-session data: kept by Google in Firebase for a limited period under Firebase's own retention rules, and used only to fix bugs. They are not linked to your Lumen account, so deleting your account does not remove them; turn off Send crash reports to stop new ones.</li>
+<li>Face points found by the Beauty tool: not kept; they exist in memory while you edit and are never saved or sent. MediaPipe usage metrics are handled by Google under its own retention rules.</li>
 <li>Purchase records: kept after account deletion, without your account link, as long as needed for fraud prevention, refunds and tax law.</li>
 </ul>
 
@@ -109,6 +120,7 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:to
 <li><strong>Delete cloud data:</strong> Settings → Privacy → Delete my cloud data — see <a href="delete-data.html">Delete your data</a>.</li>
 <li><strong>Delete your account:</strong> in the app (Settings → Account → Delete account) or by request — see <a href="delete-account.html">Delete your account</a>.</li>
 <li><strong>Ads:</strong> Ad privacy options in Settings (EEA/UK/CH) and your phone's ad settings.</li>
+<li><strong>Crash reports:</strong> Settings → Privacy → Send crash reports (on by default; turn it off any time).</li>
 <li>Depending on where you live, you may have the right to access, correct, delete or export your data, or object to its processing. Email <a href="mailto:porcupinebase@gmail.com">porcupinebase@gmail.com</a> and we will answer within 30 days.</li>
 </ul>
 
